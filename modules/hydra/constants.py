@@ -12,9 +12,5 @@ DELETE_CONFIRM_TIMEOUT = 15.0  # seconds to wait for confirmation reactions
 # Text preview lengths
 OVERVIEW_DESC_PREVIEW = 100  # characters to show in category summary
 
-# Reactions
-CONFIRM_EMOJI = "✅"
-CANCEL_EMOJI = "❌"
-
 # Archive constants
 ARCHIVE_REGEX_PATTERN = r"\s*Archive\s*\d*$"
