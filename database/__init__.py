@@ -47,6 +47,7 @@ from database.database_utils import (
     set_prefix,
     set_solve_stream,
     set_tether,
+    update_server_name,
 )
 from database.models import (
     DATABASE_ENGINE,

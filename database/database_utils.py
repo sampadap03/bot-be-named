@@ -392,6 +392,15 @@ def add_server(server_id: int, server_name: str):
     CUSTOM_COMMANDS.setdefault(server_id, {})
 
 
+def update_server_name(server_id: int, server_name: str):
+    """Refreshes the stored server_name in prefixes, e.g. after a server is renamed."""
+    with Session(models.DATABASE_ENGINE) as session:
+        row = session.get(models.Prefixes, server_id)
+        if row is not None and row.server_name != server_name:
+            row.server_name = server_name
+            session.commit()
+
+
 def set_prefix(server_id: int, prefix: str):
     with Session(models.DATABASE_ENGINE) as session:
         session.query(models.Prefixes).filter_by(server_id=server_id).update(

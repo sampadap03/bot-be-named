@@ -100,6 +100,12 @@ def main():
         database.delete_server_data(guild.id)
 
     @client.event
+    async def on_guild_update(before: nextcord.Guild, after: nextcord.Guild):
+        """When a guild is renamed, refresh its name in the prefixes table"""
+        if before.name != after.name:
+            database.update_server_name(after.id, after.name)
+
+    @client.event
     async def on_guild_role_delete(role: nextcord.Role):
         """When a role is deleted, remove the summary grants"""
         database.delete_role_summary_grants(role.id)
