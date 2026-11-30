@@ -17,12 +17,14 @@ from utils.sheet_command_base import SheetCommandBase
 
 """
 Lion module. Module with GSheet-Discord interfacing. See module's README.md for more.
+
+DEPRECATED: Lion is no longer maintained. Use the Hydra module instead.
 """
 
 
 class LionCog(commands.Cog, name="Lion"):
     """
-    Useful GSheet-Discord commands.
+    [DEPRECATED - use Hydra instead] Useful GSheet-Discord commands.
     """
 
     def __init__(self, bot):
@@ -36,7 +38,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="gettablion", aliases=["tablion", "gettab"])
     async def gettablion(self, ctx: commands.Context):
-        """Gets the tab linked to the current channel. Returns an error if there is not one.
+        """[DEPRECATED - use the Hydra equivalent instead] Gets the tab linked to the current channel. Returns an error if there is not one.
 
         Also see ~sheetlion and ~displaytether.
 
@@ -65,7 +67,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="solvedlion")
     async def solvedlion(self, ctx: commands.Context, answer: str | None = None):
-        """Sets the puzzle to solved and updates the sheet and channel name accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Sets the puzzle to solved and updates the sheet and channel name accordingly.
 
         Permission Category : Solver Roles only.
         Usage: `~solvedlion`
@@ -76,7 +78,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="backsolvedlion", aliases=["backlion"])
     async def backsolvedlion(self, ctx: commands.Context, answer: str | None = None):
-        """Sets the puzzle to backsolved and updates the sheet and channel name accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Sets the puzzle to backsolved and updates the sheet and channel name accordingly.
 
         Permission Category : Solver Roles only.
         Usage: `~backsolvedlion`
@@ -87,7 +89,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="solvedishlion")
     async def solvedishlion(self, ctx: commands.Context, answer: str | None = None):
-        """Sets the puzzle to solvedish and updates the sheet and channel name accordingly
+        """[DEPRECATED - use the Hydra equivalent instead] Sets the puzzle to solvedish and updates the sheet and channel name accordingly
 
         Permission Category : Solver Roles only.
         Usage: `~solvedishlion`
@@ -98,7 +100,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="unsolvedlion", aliases=["unlion"])
     async def unsolvedlion(self, ctx: commands.Context, answer: str = ""):
-        """Sets the puzzle to in progress and updates the sheet and channel name accordingly
+        """[DEPRECATED - use the Hydra equivalent instead] Sets the puzzle to in progress and updates the sheet and channel name accordingly
 
         Permission Category : Solver Roles only.
         Usage: `~unsolvedlion` (Removes the answer from the sheet)
@@ -112,7 +114,7 @@ class LionCog(commands.Cog, name="Lion"):
     async def statuslion(
         self, ctx: commands.Context, status: str, answer: str | None = None
     ):
-        """Adds a status to the puzzle and updates the sheet and channel name accordingly
+        """[DEPRECATED - use the Hydra equivalent instead] Adds a status to the puzzle and updates the sheet and channel name accordingly
 
         You may pick one of [solved, solvedish, backsolved, postsolved, unstarted, unsolvable, stuck, abandoned, "In Progress"] as statuses.
         Alternatively, you can give a custom status.
@@ -140,7 +142,7 @@ class LionCog(commands.Cog, name="Lion"):
         )
 
     async def sheetmta_generic(self, ctx: commands.Context):
-        """Just handles the sheet aspect of mtalion, moving the tab associated with ctx.channel to the end of the sheet"""
+        """[DEPRECATED - use the Hydra equivalent instead] Just handles the sheet aspect of mtalion, moving the tab associated with ctx.channel to the end of the sheet"""
         embed = discord_utils.create_embed()
         base = SheetCommandBase(ctx, self.gspread_client)
         _, overview_sheet, row_to_find = await base.get_sheet_context()
@@ -187,7 +189,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="mtalion", aliases=["movetoarchivelion", "archivelion"])
     async def mtalion(self, ctx: commands.Context, archive_name: str | None = None):
-        """Finds a category with `<category_name> Archive`, and moves the channel to that category.
+        """[DEPRECATED - use the Hydra equivalent instead] Finds a category with `<category_name> Archive`, and moves the channel to that category.
         Fails if there is no such category, or is the category is full (i.e. 50 Channels).
         If called from thread (instead of channel), closes the thread instead of moving channel.
 
@@ -212,7 +214,7 @@ class LionCog(commands.Cog, name="Lion"):
     async def puzzlelion(
         self, ctx: commands.Context, chan_name, url, curr_sheet_link, newsheet, new_chan
     ):
-        """Does the final touches on the sheet after creating a puzzle"""
+        """[DEPRECATED - use the Hydra equivalent instead] Does the final touches on the sheet after creating a puzzle"""
         try:
             tab_name = chan_name.replace("#", "").replace("-", " ")
 
@@ -303,7 +305,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="chanlion")
     async def chanlion(self, ctx: commands.Context, chan_name: str, *args):
-        """Creates a new tab and a new channel for a new feeder puzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab and a new channel for a new feeder puzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Template tabs
 
@@ -333,7 +335,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="metalion", aliases=["metachanlion"])
     async def metalion(self, ctx: commands.Context, chan_name: str, *args):
-        """Creates a new tab and a new channel for a new metapuzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab and a new channel for a new metapuzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Meta Template tabs
 
@@ -363,7 +365,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="threadlion")
     async def threadlion(self, ctx: commands.Context, chan_name: str, *args):
-        """Creates a new tab and a new thread for a new feeder puzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab and a new thread for a new feeder puzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Template tabs
 
@@ -393,7 +395,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="metathreadlion")
     async def metathreadlion(self, ctx: commands.Context, chan_name: str, *args):
-        """Creates a new tab and a new thread for a new metapuzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab and a new thread for a new metapuzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Meta Template tabs
 
@@ -423,7 +425,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="forumlion")
     async def forumlion(self, ctx: commands.Context, chan_name: str, *args):
-        """Creates a new tab and a new forum post for a new feeder puzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab and a new forum post for a new feeder puzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Template tabs. Works only from within a forum post.
 
@@ -453,7 +455,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="metaforumlion")
     async def metaforumlion(self, ctx: commands.Context, chan_name: str, *args):
-        """Creates a new tab and a new forum post for a new metapuzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab and a new forum post for a new metapuzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Meta Template tabs. Works only from within a forum post.
 
@@ -485,7 +487,7 @@ class LionCog(commands.Cog, name="Lion"):
     async def sheetlion(
         self, ctx: commands.Context, tab_name: str, url: str | None = None
     ):
-        """Creates a new tab for a new feeder puzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab for a new feeder puzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Template tabs
 
@@ -510,7 +512,7 @@ class LionCog(commands.Cog, name="Lion"):
     async def metasheetlion(
         self, ctx: commands.Context, tab_name: str, url: str | None = None
     ):
-        """Creates a new tab for a new metapuzzle and then updates the info in the sheet accordingly.
+        """[DEPRECATED - use the Hydra equivalent instead] Creates a new tab for a new metapuzzle and then updates the info in the sheet accordingly.
 
         Requires that the sheet has Overview and Meta Template tabs
 
@@ -539,7 +541,7 @@ class LionCog(commands.Cog, name="Lion"):
     @command_predicates.is_solver()
     @commands.command(name="tetherlion")
     async def tetherlion(self, ctx: commands.Context, sheet_key_or_link: str):
-        """Tethers a sheet to the category and also checks that it is the correct format to be used by the lion commands
+        """[DEPRECATED - use the Hydra equivalent instead] Tethers a sheet to the category and also checks that it is the correct format to be used by the lion commands
 
         Sheet must have the following tabs: Overview, Template, Meta Template
 

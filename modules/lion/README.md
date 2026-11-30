@@ -1,5 +1,7 @@
 # SHEET MANAGEMENT Commands - Lion
 
+> **DEPRECATED:** Lion is no longer maintained. Please use the [Hydra](../hydra) module instead.
+
 Does Google Sheets annoy you? Don't worry, it annoys us, too! With this module, though,
 you'll be able to save many clicks
 
@@ -16,6 +18,6 @@ More honestly though, we find it much easier for everyone to understand and reme
 
 The modules so far have been -
 - **Crab** : OG module, 2021-22, now removed ([1](https://github.com/kevslinger/bot-be-named/commit/b6d6a49) and [2](https://github.com/kevslinger/bot-be-named/commit/2017c2e)). Contained "Tab cloning" on GSheet.
-- **Lion** (you are here) : 2022-24, currently "stable". Contains "Tab cloning", "Overview sheet update" and "Moving tabs around" on GSheet. Contains "Update solved status and answers from discord" on GSheets-Discord.
+- **Lion** (you are here) : 2022-24, now **deprecated** in favour of Hydra. Contains "Tab cloning", "Overview sheet update" and "Moving tabs around" on GSheet. Contains "Update solved status and answers from discord" on GSheets-Discord.
 - **Hydra** : 2024 - ???. Currently under work.
 
