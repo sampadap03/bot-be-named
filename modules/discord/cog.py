@@ -377,18 +377,56 @@ class DiscordCog(commands.Cog, name="Discord"):
     async def steal(
         self,
         ctx: commands.Context,
-        *emojis: nextcord.Emoji | nextcord.PartialEmoji,
+        *emojis: nextcord.Emoji | nextcord.PartialEmoji | str,
     ):
         """Steals an emote from another server and uploads it to this server with the same name.
+        Also works with images or gifs attached to the message (or to the message you reply to).
+        Any plain words given are used as names for the attached images, in order. Otherwise
+        the file name is used.
 
         Permission Category : Verified Roles only.
         Usage: `~steal :emote1: :emote2:`
+        Usage: `~steal name1 name2` (with images/gifs attached, or replying to a message with them)
         """
         embed = discord_utils.create_embed()
 
-        for to_steal in emojis:
-            url = str(to_steal.url)
-            name = to_steal.name
+        to_upload = [
+            (str(e.url), e.name) for e in emojis if not isinstance(e, str)
+        ]
+        names = [e for e in emojis if isinstance(e, str)]
+        attachments = list(ctx.message.attachments)
+        ref = ctx.message.reference
+        if ref is not None and ref.message_id is not None:
+            try:
+                replied = ref.cached_message or await ctx.channel.fetch_message(
+                    ref.message_id
+                )
+                attachments += replied.attachments
+            except nextcord.HTTPException:
+                pass
+        images = [
+            a
+            for a in attachments
+            if (a.content_type or "").startswith("image/")
+            or a.filename.lower().endswith((".png", ".jpg", ".jpeg", ".gif", ".webp"))
+        ]
+        for i, attachment in enumerate(images):
+            stem = attachment.filename.rsplit(".", 1)[0]
+            raw_name = names[i] if i < len(names) else stem
+            # Emoji names may only contain alphanumerics and underscores, 2-32 chars
+            name = "".join(c if c.isalnum() or c == "_" else "_" for c in raw_name)
+            name = (name + "__")[: max(2, min(32, len(name)))]
+            to_upload.append((attachment.url, name))
+
+        if not to_upload:
+            embed.add_field(
+                name="Failed",
+                value="Give me an emote, or attach (or reply to) an image or gif to steal!",
+            )
+            await discord_utils.send_message(ctx, embed)
+            return
+
+        for url, name in to_upload:
             async with (
                 aiohttp.ClientSession() as ses,
                 ses.get(url) as r,
