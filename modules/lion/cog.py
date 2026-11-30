@@ -96,6 +96,16 @@ class LionCog(commands.Cog, name="Lion"):
         await self.statuslion(ctx, "solvedish", answer)
 
     @command_predicates.is_solver()
+    @commands.command(name="skippedlion")
+    async def skippedlion(self, ctx: commands.Context):
+        """Sets the puzzle to skipped and updates the sheet and channel name accordingly
+
+        Permission Category : Solver Roles only.
+        Usage: `~skippedlion`
+        """
+        await self.statuslion(ctx, "skipped")
+
+    @command_predicates.is_solver()
     @commands.command(name="unsolvedlion", aliases=["unlion"])
     async def unsolvedlion(self, ctx: commands.Context, answer: str = ""):
         """Sets the puzzle to in progress and updates the sheet and channel name accordingly
@@ -114,11 +124,11 @@ class LionCog(commands.Cog, name="Lion"):
     ):
         """Adds a status to the puzzle and updates the sheet and channel name accordingly
 
-        You may pick one of [solved, solvedish, backsolved, postsolved, unstarted, unsolvable, stuck, abandoned, "In Progress"] as statuses.
+        You may pick one of [solved, solvedish, backsolved, postsolved, skipped, unstarted, unsolvable, stuck, abandoned, "In Progress"] as statuses.
         Alternatively, you can give a custom status.
 
         For statuses [solved, solvedish, postsolved, backsolved, "In Progress", custom] users have the option to add an answer
-        For statuses  [solved, solvedish, backsolved, postsolved, "In Progress"] the channel name gets updated
+        For statuses  [solved, solvedish, backsolved, postsolved, skipped, "In Progress"] the channel name gets updated
 
         Permission Category : Solver Roles only.
         Usage: `~statuslion status`

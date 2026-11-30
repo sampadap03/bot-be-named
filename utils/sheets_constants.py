@@ -42,6 +42,13 @@ status_dict = {
         "is_solve": True,
         "prefix_name": "postsolved",
     },
+    "Skipped": {
+        "color": [204, 204, 204],
+        "update_ans": False,
+        "prefix": True,
+        "is_solve": False,
+        "prefix_name": "skipped",
+    },
     "Unstarted": {
         "color": [217, 217, 217],
         "update_ans": False,
@@ -93,7 +100,7 @@ solved_prefixes = [y for y in solved_prefixes if y is not None]
 
 # Order of the prefixed channels after the unprefixed ones in ~sortcat. Backsolved comes
 # before solved. A prefix missing here goes last.
-SORTCAT_PREFIX_ORDER = ["solvedish", "backsolved", "solved", "postsolved"]
+SORTCAT_PREFIX_ORDER = ["skipped", "solvedish", "backsolved", "solved", "postsolved"]
 
 # ["Solved", "Backsolved", "Postsolved"]
 solve_statuses = [x for x in status_dict if status_dict[x].get("is_solve")]

@@ -1360,7 +1360,7 @@ class HydraCog(commands.Cog, name="Hydra"):
         """Adds a status to the puzzle and updates the sheet and channel name accordingly.
         Same as `~statuslion`, but adds functionality for the timestamps on the Overview sheet:
 
-        You may pick one of [solved, solvedish, backsolved, postsolved, unstarted, unsolvable, stuck, abandoned, "In Progress"] as statuses.
+        You may pick one of [solved, solvedish, backsolved, postsolved, skipped, unstarted, unsolvable, stuck, abandoned, "In Progress"] as statuses.
         Alternatively, you can give a custom status.
 
         Permission Category : Solver Roles only.
@@ -1519,6 +1519,17 @@ class HydraCog(commands.Cog, name="Hydra"):
         Usage: `~solvedishhydra "answer"`
         """
         await self.statushydra(ctx, "solvedish", answer)
+
+    @command_predicates.is_solver()
+    @commands.command(name="skippedhydra")
+    async def skippedhydra(self, ctx: commands.Context):
+        """Sets the puzzle to skipped and updates the sheet and channel name accordingly.
+        Adds a `skipped-` prefix to the channel name.
+
+        Permission Category : Solver Roles only.
+        Usage: `~skippedhydra`
+        """
+        await self.statushydra(ctx, "skipped")
 
     @command_predicates.is_solver()
     @commands.command(name="unsolvedhydra")

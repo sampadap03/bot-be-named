@@ -787,7 +787,7 @@ class DiscordChannelManagementCog(commands.Cog, name="Discord Channel Management
     )
     async def categorysort(self, ctx: commands.Context, cat_name: str = ""):
         """Sort all channels in a category by name. Specifically for puzzle hunts, channels without a prefix come first,
-        then `solvedish-`, `backsolved-`, `solved-` and `postsolved-` channels, in that order.
+        then `skipped-`, `solvedish-`, `backsolved-`, `solved-` and `postsolved-` channels, in that order.
         Permission Category : Verified Roles only.
         Usage: `~categorysort`
         """
