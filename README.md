@@ -84,6 +84,25 @@ You'll fill in `.env` in step 5. This file stores all environment variables and 
 5. Open the install link, pick your test server and authorise it. Don't worry, the bot will appear offline, until Step 6.
 6. In Discord (not the Developer Portal), turn on **Developer Mode** (User Settings -> Advanced), right-click your own name and **Copy User ID**. That's `BOT_OWNER_DISCORD_ID`.
 
+##### Intents and permissions (full list)
+
+BBN uses `nextcord.Intents.default()` plus two privileged intents (see `bot.py`):
+
+- **Default (non-privileged) intents** : Guilds, Guild Messages, DM Messages, Guild/DM Reactions, Emojis and Stickers, Integrations, Webhooks, Invites, Voice States, Typing, Scheduled Events, Auto Moderation
+- **Server Members Intent** (privileged) : needed for role and member commands, and to cache member lists on startup
+- **Message Content Intent** (privileged) : needed to read `~commands`, custom commands and message archiving
+- **Presence Intent** : *not* needed
+
+**Administrator** is the simplest permission for a test server. If you'd rather not grant it, the bot uses these permissions:
+
+- View Channels, Send Messages, Send Messages in Threads, Embed Links, Attach Files, Read Message History, Add Reactions, Use External Emojis
+- Manage Channels (create/rename/move/sort channels and categories, set channel permissions)
+- Manage Roles (create and assign roles)
+- Manage Threads and Create Public Threads (puzzle threads and forum posts)
+- Manage Messages (delete and pin messages)
+- Manage Expressions / Emojis and Stickers (`~steal`)
+- Manage Webhooks (only if you use the channel mirror module)
+
 #### 3. Create the Google service account
 
 BBN edits its sheets through a service account: essentially its own email and credentials. Use a personal account while logged in to Google Cloud.
